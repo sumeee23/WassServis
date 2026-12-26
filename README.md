@@ -19,12 +19,6 @@ firmu **Wass.ba (Toplota d.o.o.), Zenica**. Semestralni projekat iz predmeta *Me
 | Servisna historija uređaja | završeno |
 | Obavještenja, svijetla i tamna tema | završeno |
 | JUnit testovi i CI (GitHub Actions) | završeno |
-| Ekran majstora i izvještaj o završenom poslu | planirano |
-| Skladište dijelova | planirano |
-| PDF dokumenti (zapisnik, mjesečni izvještaj, utrošak) | planirano |
-| Kontrolna tabla s grafikonima | planirano |
-| Globalna pretraga | planirano |
-| Backup i vraćanje baze | planirano |
 
 ## Tehnologije
 
@@ -54,9 +48,6 @@ Baza `wassservis`, tabele i demo podaci kreiraju se automatski pri prvom pokreta
 ```bash
 mvn test
 ```
-
-Testovi koriste H2 bazu u memoriji, pa za njih nije potreban MySQL.
-
 ## Struktura
 
 ```
