@@ -24,17 +24,6 @@ firmu **Wass.ba (Toplota d.o.o.), Zenica**. Semestralni projekat iz predmeta *Me
 
 Java 25 · JavaFX 24 (FXML) · MySQL 8 (JDBC, DAO sloj) · jBCrypt · JUnit 5 + H2 · Maven · GitHub Actions
 
-## Pokretanje
-
-**Potrebno:** JDK 25, MySQL 8 i IntelliJ IDEA (Maven je već ugrađen).
-
-1. Pokrenite MySQL server.
-2. Otvorite projekat u IntelliJ-u i izaberite JDK 25.
-3. Pokrenite klasu `Launcher` (`src/main/java/ba/wass/servis/Launcher.java`).
-4. Na ekranu za prijavu kliknite **Postavke baze** i upišite MySQL korisnika i lozinku.
-
-Baza `wassservis`, tabele i demo podaci kreiraju se automatski pri prvom pokretanju.
-
 ### Demo nalozi
 
 | Korisničko ime | Lozinka | Uloga |
