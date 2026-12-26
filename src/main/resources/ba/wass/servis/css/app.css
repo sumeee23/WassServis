@@ -1,0 +1,265 @@
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+    -wass-primary: #0b5c8e;
+    -wass-primary-hover: #094a73;
+    -wass-accent: #f28c28;
+    -wass-bg: #f3f5f8;
+    -wass-surface: #ffffff;
+    -wass-border: #d9dee5;
+    -wass-text: #1d2733;
+    -wass-muted: #66717f;
+    -wass-sidebar: #0f2a3f;
+    -wass-sidebar-text: #c8d6e3;
+    -wass-danger: #c0392b;
+    -wass-success: #1e8e3e;
+    -wass-warning: #c77700;
+    -fx-base: #f6f7f9;
+    -fx-background: -wass-bg;
+    -fx-accent: -wass-primary;
+    -fx-focus-color: -wass-primary;
+    -fx-faint-focus-color: rgba(11, 92, 142, 0.15);
+    -fx-text-background-color: -wass-text;
+    -fx-background-color: -wass-bg;
+}
+
+.date-picker .text-field {
+    -fx-font-size: 13px;
+    -fx-text-fill: -wass-text;
+}
+
+.login-root {
+    -fx-background-color: linear-gradient(to bottom right, #0b5c8e, #0f2a3f);
+}
+.login-card {
+    -fx-background-color: -wass-surface;
+    -fx-background-radius: 12;
+    -fx-padding: 36 40 32 40;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 24, 0.2, 0, 6);
+    -fx-max-width: 380;
+}
+.logo {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wass-primary;
+}
+.logo-accent {
+    -fx-text-fill: -wass-accent;
+}
+
+.sidebar {
+    -fx-background-color: -wass-sidebar;
+    -fx-padding: 18 0 18 0;
+    -fx-spacing: 2;
+    -fx-pref-width: 220;
+}
+.sidebar-logo {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 0 20 2 20;
+}
+.sidebar-sub {
+    -fx-text-fill: -wass-sidebar-text;
+    -fx-font-size: 11px;
+    -fx-padding: 0 20 18 20;
+}
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -wass-sidebar-text;
+    -fx-alignment: center-left;
+    -fx-padding: 10 20 10 22;
+    -fx-background-radius: 0;
+    -fx-cursor: hand;
+    -fx-font-size: 13.5px;
+}
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-text-fill: white;
+}
+.nav-button:selected {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: white;
+    -fx-border-color: transparent transparent transparent -wass-accent;
+    -fx-border-width: 0 0 0 4;
+    -fx-padding: 10 20 10 18;
+}
+.topbar {
+    -fx-background-color: -wass-surface;
+    -fx-padding: 10 20 10 24;
+    -fx-spacing: 12;
+    -fx-border-color: transparent transparent -wass-border transparent;
+    -fx-alignment: center-left;
+}
+.view-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wass-text;
+}
+.content {
+    -fx-padding: 20;
+}
+.badge {
+    -fx-background-color: -wass-danger;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 0 6 0 6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.card {
+    -fx-background-color: -wass-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -wass-border;
+    -fx-border-radius: 8;
+    -fx-padding: 16;
+}
+.stat-card {
+    -fx-background-color: -wass-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -wass-border;
+    -fx-border-radius: 8;
+    -fx-padding: 14 18 14 18;
+    -fx-min-width: 180;
+}
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wass-primary;
+}
+.stat-label {
+    -fx-text-fill: -wass-muted;
+}
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -wass-text;
+}
+.muted {
+    -fx-text-fill: -wass-muted;
+}
+.error-label {
+    -fx-text-fill: -wass-danger;
+}
+.success-label {
+    -fx-text-fill: -wass-success;
+}
+.toolbar-row {
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+.form-grid {
+    -fx-hgap: 10;
+    -fx-vgap: 10;
+}
+
+.button {
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.button.primary {
+    -fx-background-color: -wass-primary;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.button.primary:hover {
+    -fx-background-color: -wass-primary-hover;
+}
+.button.danger {
+    -fx-background-color: -wass-danger;
+    -fx-text-fill: white;
+}
+.button.link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -wass-primary;
+    -fx-underline: true;
+    -fx-padding: 2 4 2 4;
+}
+
+.table-view {
+    -fx-background-color: -wass-surface;
+    -fx-border-color: -wass-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.table-view .column-header-background {
+    -fx-background-color: #eef2f6;
+}
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -wass-text;
+}
+.table-row-cell.ispod-minimuma {
+    -fx-background-color: #fdecea;
+}
+.table-row-cell.ispod-minimuma:selected {
+    -fx-background-color: -wass-primary;
+}
+.table-row-cell.neprocitana .text {
+    -fx-font-weight: bold;
+}
+
+.status-chip {
+    -fx-background-radius: 10;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+.status-NOVI { -fx-background-color: #e3ecff; -fx-text-fill: #1d4ed8; }
+.status-DODIJELJEN { -fx-background-color: #fff3d6; -fx-text-fill: #8a5a00; }
+.status-U_RADU { -fx-background-color: #e0f2fe; -fx-text-fill: #075985; }
+.status-ZAVRSEN { -fx-background-color: #dcfce7; -fx-text-fill: #166534; }
+.status-OTKAZAN { -fx-background-color: #eceff3; -fx-text-fill: #555f6b; }
+.hitnost-HITNA { -fx-text-fill: -wass-danger; -fx-font-weight: bold; }
+.hitnost-VISOKA { -fx-text-fill: -wass-warning; -fx-font-weight: bold; }
+
+.raspored-cell {
+    -fx-padding: 4;
+    -fx-spacing: 3;
+}
+.raspored-stavka {
+    -fx-background-color: #e0f2fe;
+    -fx-background-radius: 4;
+    -fx-padding: 2 5 2 5;
+    -fx-font-size: 11.5px;
+}
+.raspored-slobodan {
+    -fx-text-fill: -wass-success;
+    -fx-font-size: 11.5px;
+}
+
+.nalog-kartica {
+    -fx-background-color: -wass-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -wass-border;
+    -fx-border-radius: 8;
+    -fx-padding: 12 14 12 14;
+    -fx-spacing: 6;
+}
+.nalog-kartica-naslov {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.toast {
+    -fx-background-color: #0f2a3f;
+    -fx-background-radius: 8;
+    -fx-padding: 12 16 12 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 14, 0.2, 0, 3);
+    -fx-max-width: 360;
+}
+.toast .label {
+    -fx-text-fill: white;
+}
+.toast-naslov {
+    -fx-font-weight: bold;
+}
+
+.chart {
+    -fx-padding: 4;
+}
+.chart-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}

@@ -1,0 +1,81 @@
+@startuml use-case-dijagram
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FDFEFE
+  BorderColor #0B5A8C
+}
+
+actor "Korisnik" as K
+actor "Administrator" as A
+actor "Dispečer" as D
+actor "Majstor" as M
+actor "Kupac" as C <<vanjski>>
+A -|> K
+D -|> K
+M -|> K
+
+rectangle "WassServis" {
+  usecase "Prijava na sistem" as UC_LOGIN
+  usecase "Promjena lozinke" as UC_PASS
+  usecase "Promjena teme (svijetla/tamna)" as UC_TEMA
+  usecase "Pregled obavještenja" as UC_NOTIF
+  usecase "Globalna pretraga" as UC_SEARCH
+
+  usecase "Upravljanje korisnicima i ulogama" as UC_USERS
+  usecase "Evidencija majstora\n(specijalnost, grad, dostupnost)" as UC_MAJSTORI
+  usecase "Pregled statistike i grafikona" as UC_STAT
+  usecase "Backup i vraćanje baze" as UC_BACKUP
+
+  usecase "Upravljanje kupcima" as UC_KUPCI
+  usecase "Upravljanje uređajima\n(model, SN, garancija)" as UC_UREDJAJI
+  usecase "Kreiranje radnog naloga" as UC_NALOG
+  usecase "Dodjela naloga majstoru" as UC_DODJELA
+  usecase "Pregled rasporeda majstora" as UC_RASPORED
+  usecase "Upravljanje skladištem dijelova" as UC_SKLADISTE
+  usecase "Unos ocjene i komentara kupca" as UC_OCJENA
+  usecase "Otkazivanje naloga" as UC_OTKAZ
+  usecase "Generisanje PDF izvještaja" as UC_PDF
+
+  usecase "Pregled svojih naloga po danu" as UC_MOJI
+  usecase "Promjena statusa naloga" as UC_STATUS
+  usecase "Završetak naloga i izvještaj\n(rad, trajanje, dijelovi)" as UC_ZAVRSI
+  usecase "Servisna historija uređaja" as UC_HISTORIJA
+  usecase "Štampa servisnog zapisnika" as UC_ZAPISNIK
+  usecase "Skidanje dijelova sa zalihe" as UC_ZALIHA
+}
+
+K --> UC_LOGIN
+K --> UC_PASS
+K --> UC_TEMA
+K --> UC_NOTIF
+
+A --> UC_USERS
+A --> UC_MAJSTORI
+A --> UC_STAT
+A --> UC_BACKUP
+A --> UC_PDF
+
+D --> UC_KUPCI
+D --> UC_UREDJAJI
+D --> UC_NALOG
+D --> UC_DODJELA
+D --> UC_SKLADISTE
+D --> UC_OCJENA
+D --> UC_OTKAZ
+D --> UC_SEARCH
+D --> UC_PDF
+
+M --> UC_MOJI
+M --> UC_STATUS
+M --> UC_ZAVRSI
+M --> UC_HISTORIJA
+M --> UC_ZAPISNIK
+
+C ..> UC_OCJENA : daje ocjenu\n(dispečer unosi)
+
+UC_DODJELA .> UC_RASPORED : <<include>>
+UC_ZAVRSI .> UC_ZALIHA : <<include>>
+UC_NALOG <. UC_DODJELA : <<extend>>
+UC_ZAPISNIK .> UC_PDF : <<include>>
+@enduml

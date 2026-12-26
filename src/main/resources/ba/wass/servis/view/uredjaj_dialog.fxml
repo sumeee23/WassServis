@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ba.wass.servis.controller.UredjajDialogController"
+      spacing="14" prefWidth="540">
+    <padding><Insets top="20" right="20" bottom="16" left="20"/></padding>
+    <Label fx:id="naslovLabel" text="Novi uređaj" styleClass="view-title"/>
+    <Label fx:id="kupacLabel" styleClass="muted"/>
+    <GridPane styleClass="form-grid">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Vrsta uređaja *" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="vrstaCombo" editable="true" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Proizvođač" GridPane.rowIndex="1"/>
+        <TextField fx:id="proizvodjacField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Model *" GridPane.rowIndex="2"/>
+        <TextField fx:id="modelField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Serijski broj *" GridPane.rowIndex="3"/>
+        <TextField fx:id="serijskiField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Label text="Datum ugradnje" GridPane.rowIndex="4"/>
+        <DatePicker fx:id="ugradnjaPicker" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        <Label text="Garancija do" GridPane.rowIndex="5"/>
+        <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <DatePicker fx:id="garancijaPicker"/>
+            <Button text="+2 god." onAction="#onGarancija2"/>
+            <Button text="+5 god." onAction="#onGarancija5"/>
+        </HBox>
+        <Label text="Napomena" GridPane.rowIndex="6" GridPane.valignment="TOP"/>
+        <TextArea fx:id="napomenaArea" wrapText="true" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+    </GridPane>
+    <Label fx:id="greskaLabel" styleClass="error-label" wrapText="true"/>
+    <HBox spacing="8">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Odustani" cancelButton="true" onAction="#onOdustani"/>
+        <Button text="Sačuvaj" styleClass="primary" defaultButton="true" onAction="#onSacuvaj"/>
+    </HBox>
+</VBox>

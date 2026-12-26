@@ -1,0 +1,126 @@
+@startuml er-dijagram
+hide circle
+skinparam linetype ortho
+skinparam entity {
+  BackgroundColor #FDFEFE
+  BorderColor #0B5A8C
+}
+
+entity korisnik {
+  * id : INT <<PK>>
+  --
+  * ime : VARCHAR(50)
+  * prezime : VARCHAR(50)
+  * korisnicko_ime : VARCHAR(50) <<UNIQUE>>
+  * lozinka_hash : VARCHAR(100)
+  * uloga : ADMIN | DISPECER | MAJSTOR
+  email : VARCHAR(100)
+  telefon : VARCHAR(30)
+  * aktivan : BOOLEAN
+  * kreiran : TIMESTAMP
+}
+
+entity majstor {
+  * id : INT <<PK>>
+  --
+  * korisnik_id : INT <<FK, UNIQUE>>
+  specijalnost : VARCHAR(100)
+  grad : VARCHAR(50)
+  * dostupan : BOOLEAN
+}
+
+entity kupac {
+  * id : INT <<PK>>
+  --
+  * ime, prezime : VARCHAR(50)
+  * telefon : VARCHAR(30)
+  email : VARCHAR(100)
+  * adresa : VARCHAR(150)
+  * grad : VARCHAR(50)
+  napomena : VARCHAR(500)
+  * kreiran : TIMESTAMP
+}
+
+entity uredjaj {
+  * id : INT <<PK>>
+  --
+  * kupac_id : INT <<FK>>
+  * vrsta : VARCHAR(50)
+  proizvodjac : VARCHAR(50)
+  * model : VARCHAR(80)
+  * serijski_broj : VARCHAR(60) <<UNIQUE>>
+  datum_ugradnje : DATE
+  garancija_do : DATE
+  napomena : VARCHAR(500)
+}
+
+entity kategorija_dijela {
+  * id : INT <<PK>>
+  --
+  * naziv : VARCHAR(60) <<UNIQUE>>
+}
+
+entity dio {
+  * id : INT <<PK>>
+  --
+  * sifra : VARCHAR(30) <<UNIQUE>>
+  * naziv : VARCHAR(100)
+  kategorija_id : INT <<FK>>
+  * cijena : DECIMAL(10,2)
+  * kolicina : INT  (>= 0)
+  * min_zaliha : INT
+  * jedinica : VARCHAR(10)
+}
+
+entity radni_nalog {
+  * id : INT <<PK>>
+  --
+  * kupac_id : INT <<FK>>
+  uredjaj_id : INT <<FK>>
+  majstor_id : INT <<FK>>
+  kreirao_id : INT <<FK>>
+  * tip : KVAR | INSTALACIJA
+  * opis : VARCHAR(1000)
+  * hitnost : NISKA | NORMALNA | VISOKA | HITNA
+  * status : NOVI | DODIJELJEN | U_RADU | ZAVRSEN | OTKAZAN
+  termin : DATETIME
+  * kreiran : TIMESTAMP
+  zapoceto, zavrseno : DATETIME
+  izvjestaj : VARCHAR(2000)
+  trajanje_min : INT
+  ocjena : INT (1-5)
+  komentar_kupca : VARCHAR(1000)
+}
+
+entity utroseni_dio {
+  * id : INT <<PK>>
+  --
+  * nalog_id : INT <<FK>>
+  * dio_id : INT <<FK>>
+  * kolicina : INT (> 0)
+  * cijena : DECIMAL(10,2)
+}
+
+entity notifikacija {
+  * id : INT <<PK>>
+  --
+  korisnik_id : INT <<FK>>
+  uloga : VARCHAR(20)
+  * tip : VARCHAR(30)
+  * poruka : VARCHAR(500)
+  kljuc : VARCHAR(100)
+  * procitana : BOOLEAN
+  * kreirana : TIMESTAMP
+}
+
+korisnik ||--o| majstor : "je"
+kupac ||--o{ uredjaj : "posjeduje"
+kupac ||--o{ radni_nalog : "prijavljuje"
+uredjaj |o--o{ radni_nalog : "servisira se"
+majstor |o--o{ radni_nalog : "izvodi"
+korisnik |o--o{ radni_nalog : "kreirao"
+kategorija_dijela |o--o{ dio : "grupise"
+radni_nalog ||--o{ utroseni_dio : "sadrzi"
+dio ||--o{ utroseni_dio : "utrosen kao"
+korisnik |o--o{ notifikacija : "prima"
+@enduml

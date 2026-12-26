@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ba.wass.servis.controller.NalogDialogController"
+      spacing="14" prefWidth="860">
+    <padding><Insets top="20" right="20" bottom="16" left="20"/></padding>
+    <Label fx:id="naslovLabel" text="Novi radni nalog" styleClass="view-title"/>
+
+    <HBox spacing="20">
+        <GridPane styleClass="form-grid" HBox.hgrow="ALWAYS">
+            <columnConstraints>
+                <ColumnConstraints minWidth="110"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Kupac *" GridPane.rowIndex="0"/>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <TextField fx:id="kupacFilterField" promptText="Brza pretraga kupca (ime, telefon, grad)…"/>
+                <HBox spacing="6">
+                    <ComboBox fx:id="kupacCombo" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="+ Novi kupac" onAction="#onNoviKupac"/>
+                </HBox>
+            </VBox>
+
+            <Label text="Uređaj" GridPane.rowIndex="1"/>
+            <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <ComboBox fx:id="uredjajCombo" maxWidth="Infinity" HBox.hgrow="ALWAYS" promptText="(bez uređaja)"/>
+                <Button text="×" onAction="#onUkloniUredjaj"/>
+                <Button text="+ Novi uređaj" onAction="#onNoviUredjaj"/>
+            </HBox>
+
+            <Label text="Tip posla *" GridPane.rowIndex="2"/>
+            <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="2" alignment="CENTER_LEFT">
+                <ComboBox fx:id="tipCombo" prefWidth="170"/>
+                <Label text="Hitnost *"/>
+                <ComboBox fx:id="hitnostCombo" prefWidth="140"/>
+            </HBox>
+
+            <Label text="Opis problema *" GridPane.rowIndex="3" GridPane.valignment="TOP"/>
+            <TextArea fx:id="opisArea" wrapText="true" prefRowCount="4" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                      promptText="Šta je kupac prijavio telefonom…"/>
+
+            <Label text="Termin" GridPane.rowIndex="4"/>
+            <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                <DatePicker fx:id="datumPicker" prefWidth="160" promptText="datum"/>
+                <ComboBox fx:id="vrijemeCombo" editable="true" prefWidth="100" promptText="hh:mm"/>
+            </HBox>
+
+            <Label text="Majstor" GridPane.rowIndex="5"/>
+            <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                <ComboBox fx:id="majstorCombo" maxWidth="Infinity" HBox.hgrow="ALWAYS" promptText="(nije dodijeljen)"/>
+                <Button text="×" onAction="#onUkloniMajstora"/>
+            </HBox>
+        </GridPane>
+
+        <VBox spacing="6" prefWidth="270" styleClass="card">
+            <Label text="Raspored majstora za izabrani dan" styleClass="section-title" wrapText="true"/>
+            <Label fx:id="zauzetostLabel" styleClass="muted" wrapText="true"
+                   text="Izaberite majstora i datum da vidite njegove obaveze."/>
+            <ListView fx:id="zauzetostList" prefHeight="200" VBox.vgrow="ALWAYS"/>
+            <Label text="Slobodni majstori tog dana:" styleClass="muted"/>
+            <Label fx:id="slobodniLabel" wrapText="true"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="greskaLabel" styleClass="error-label" wrapText="true"/>
+    <HBox spacing="8">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Odustani" cancelButton="true" onAction="#onOdustani"/>
+        <Button text="Sačuvaj nalog" styleClass="primary" defaultButton="true" onAction="#onSacuvaj"/>
+    </HBox>
+</VBox>

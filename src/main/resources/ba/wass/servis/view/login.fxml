@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ba.wass.servis.controller.LoginController"
+           styleClass="login-root">
+    <VBox styleClass="login-card" spacing="12" maxHeight="-Infinity">
+        <HBox>
+            <Label text="Wass" styleClass="logo"/>
+            <Label text="Servis" styleClass="logo, logo-accent"/>
+        </HBox>
+        <Label text="Upravljanje servisom i instalacijama – Wass.ba" styleClass="muted" wrapText="true"/>
+
+        <VBox spacing="4">
+            <padding><Insets top="10"/></padding>
+            <Label text="Korisničko ime"/>
+            <TextField fx:id="korisnickoImeField" promptText="npr. dispecer"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Lozinka"/>
+            <PasswordField fx:id="lozinkaField" promptText="Lozinka" onAction="#onPrijava"/>
+        </VBox>
+
+        <Label fx:id="greskaLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+
+        <Button fx:id="prijavaButton" text="Prijava" styleClass="primary" maxWidth="Infinity" defaultButton="true"
+                onAction="#onPrijava"/>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <padding><Insets top="8"/></padding>
+            <ProgressIndicator fx:id="progress" prefWidth="16" prefHeight="16"/>
+            <Label fx:id="statusLabel" styleClass="muted" wrapText="true" text="Povezivanje s bazom..."/>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="Postavke baze" styleClass="link" onAction="#onPostavkeBaze"/>
+            <Button fx:id="ponoviButton" text="Pokušaj ponovo" styleClass="link" onAction="#onPonovo" visible="false"/>
+        </HBox>
+    </VBox>
+</StackPane>

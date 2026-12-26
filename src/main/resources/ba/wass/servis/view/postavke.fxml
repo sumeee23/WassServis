@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ba.wass.servis.controller.PostavkeController"
+            fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+    <VBox spacing="16" maxWidth="760">
+        <VBox styleClass="card" spacing="10">
+            <Label text="Izgled aplikacije" styleClass="section-title"/>
+            <fx:define>
+                <ToggleGroup fx:id="temaGroup"/>
+            </fx:define>
+            <HBox spacing="20">
+                <RadioButton fx:id="svijetlaRadio" text="Svijetla tema" toggleGroup="$temaGroup" onAction="#onTema"/>
+                <RadioButton fx:id="tamnaRadio" text="Tamna tema" toggleGroup="$temaGroup" onAction="#onTema"/>
+            </HBox>
+            <Label text="Izbor teme se pamti na ovom računaru." styleClass="muted"/>
+        </VBox>
+
+        <VBox styleClass="card" spacing="10">
+            <Label text="Baza podataka" styleClass="section-title"/>
+            <Label fx:id="konekcijaLabel" styleClass="muted" wrapText="true"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

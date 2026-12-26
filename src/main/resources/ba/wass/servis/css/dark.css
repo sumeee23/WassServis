@@ -1,0 +1,66 @@
+.root {
+    -wass-primary: #4aa3df;
+    -wass-primary-hover: #6bb5e6;
+    -wass-bg: #161b22;
+    -wass-surface: #1f262f;
+    -wass-border: #333c48;
+    -wass-text: #e6edf3;
+    -wass-muted: #9aa7b4;
+    -wass-sidebar: #0d1117;
+    -wass-sidebar-text: #aab7c4;
+    -fx-base: #262e38;
+    -fx-background: -wass-bg;
+    -fx-control-inner-background: #1f262f;
+    -fx-control-inner-background-alt: #232b35;
+    -fx-text-background-color: -wass-text;
+    -fx-text-base-color: -wass-text;
+    -fx-text-inner-color: -wass-text;
+    -fx-faint-focus-color: rgba(74, 163, 223, 0.2);
+}
+
+.label, .check-box, .radio-button {
+    -fx-text-fill: -wass-text;
+}
+.text-input {
+    -fx-prompt-text-fill: #7d8894;
+    -fx-text-fill: -wass-text;
+}
+.date-picker .text-field {
+    -fx-background-color: -fx-text-box-border, #1f262f;
+}
+.login-card .label {
+    -fx-text-fill: -wass-text;
+}
+.table-view .column-header-background {
+    -fx-background-color: #262e38;
+}
+.table-row-cell.ispod-minimuma {
+    -fx-background-color: #4a2320;
+}
+.button.primary {
+    -fx-text-fill: #0d1117;
+}
+.status-NOVI { -fx-background-color: #1e3a8a; -fx-text-fill: #dbeafe; }
+.status-DODIJELJEN { -fx-background-color: #5c3d00; -fx-text-fill: #ffe7b0; }
+.status-U_RADU { -fx-background-color: #0c4a6e; -fx-text-fill: #e0f2fe; }
+.status-ZAVRSEN { -fx-background-color: #14532d; -fx-text-fill: #dcfce7; }
+.status-OTKAZAN { -fx-background-color: #374151; -fx-text-fill: #e5e7eb; }
+.raspored-stavka {
+    -fx-background-color: #0c4a6e;
+    -fx-text-fill: #e0f2fe;
+}
+.chart-plot-background {
+    -fx-background-color: #1f262f;
+}
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
+    -fx-stroke: #333c48;
+}
+.axis {
+    -fx-tick-label-fill: -wass-muted;
+}
+.chart-legend {
+    -fx-background-color: transparent;
+}
+.chart-pie-label {
+    -fx-fill: -wass-text;
+}

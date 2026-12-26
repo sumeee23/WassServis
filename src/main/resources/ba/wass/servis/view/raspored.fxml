@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ba.wass.servis.controller.RasporedController" spacing="10">
+    <HBox styleClass="toolbar-row">
+        <Button text="‹ Prethodna sedmica" onAction="#onPrethodna"/>
+        <Button text="Ova sedmica" onAction="#onDanas"/>
+        <Button text="Sljedeća sedmica ›" onAction="#onSljedeca"/>
+        <Label fx:id="sedmicaLabel" styleClass="section-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Majstori označeni kao nedostupni prikazani su sa (nedostupan)." styleClass="muted"/>
+    </HBox>
+    <SplitPane dividerPositions="0.76" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tabela"/>
+        <VBox spacing="8" styleClass="card">
+            <Label text="Nalozi koji čekaju dodjelu" styleClass="section-title"/>
+            <ListView fx:id="nedodijeljeniList" VBox.vgrow="ALWAYS"/>
+            <Button text="Dodijeli izabrani nalog" styleClass="primary" maxWidth="Infinity" onAction="#onDodijeli"/>
+        </VBox>
+    </SplitPane>
+</VBox>
