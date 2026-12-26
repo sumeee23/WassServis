@@ -24,6 +24,10 @@ firmu **Wass.ba (Toplota d.o.o.), Zenica**. Semestralni projekat iz predmeta *Me
 
 Java 25 · JavaFX 24 (FXML) · MySQL 8 (JDBC, DAO sloj) · jBCrypt · JUnit 5 + H2 · Maven · GitHub Actions
 
+## Pokretanje
+
+Upalite MySQL, otvorite projekat u IntelliJ-u (JDK 25), pokrenite `Launcher`, pod **Postavke baze** ukucajte svoju MySQL lozinku i to je to, baza i demo podaci se naprave sami.
+
 ### Demo nalozi
 
 | Korisničko ime | Lozinka | Uloga |
