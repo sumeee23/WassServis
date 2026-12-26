@@ -5,8 +5,6 @@ firmu **Wass.ba (Toplota d.o.o.), Zenica**. Semestralni projekat iz predmeta *Me
 
 **Tim:** Sumejja Ćerim (vođa tima) · Ajla Bolić · Bakir Hrustić
 
-**Trenutna verzija:** 0.6.0
-
 ## Status projekta
 
 | Funkcionalnost | Status |
